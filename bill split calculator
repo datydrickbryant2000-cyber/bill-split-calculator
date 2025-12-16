@@ -1,0 +1,29 @@
+print("Bill split calculator")
+
+# Get bill type
+bill_type = input("Enter bill type (electricity, water, internet, rent, etc.): ")
+
+# Get bill amount
+bill_amount = float(input("Enter the bill amount: "))
+
+if bill_amount <= 0: 
+    print("Enter a higher amount")
+    exit()
+
+# Get number of people
+num_people = int(input("Enter the number of people: "))
+
+if num_people <= 0: 
+    print("Enter a valid number of people")
+    exit()
+
+# Optional: ask for a tip percentage
+tip_percent = float(input("Enter tip percentage (0 if none): "))
+tip_amount = bill_amount * (tip_percent / 100)
+
+# Calculate total and amount per person
+total_bill = bill_amount + tip_amount
+amount_per_person = total_bill / num_people
+
+print(f"Each person pays: ${amount_per_person:.2f}")
+print(f"Total (including tip): ${total_bill:.2f}")
